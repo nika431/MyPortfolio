@@ -1,0 +1,3072 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050508" />
+    <title>Nika Chachua — C# Software Engineer</title>
+    <meta
+      name="description"
+      content="Backend and AI systems engineer specializing in C# (.NET 8, ASP.NET Core, Entity Framework Core) and Python-assisted LLM agent workflows."
+    />
+    <meta property="og:title" content="Nika Chachua — C# Software Engineer" />
+    <meta
+      property="og:description"
+      content=".NET 8 backend, guardrail-enforced AI agents, native Android. Tbilisi, Georgia."
+    />
+
+    <!-- 4 Distinct Typography Systems (1 per Chapter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- PostHog Web Analytics -->
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          (window.posthog && window.posthog.__loaded) ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              (2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                }));
+            }
+            p ||
+              (((p = t.createElement("script")).type = "text/javascript"),
+              (p.crossOrigin = "anonymous"),
+              (p.async = !0),
+              (p.src =
+                s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
+                "/static/array.js"),
+              (p.onerror = function () {
+                p = null;
+              }),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r,
+              ));
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                Object.defineProperty(u, "toString", {
+                  configurable: !0,
+                  enumerable: !0,
+                  writable: !0,
+                  value: function (t) {
+                    var e = "posthog";
+                    return (
+                      "posthog" !== a && (e += " (" + a + ")"),
+                      t || (e += " (stub)"),
+                      e
+                    );
+                  },
+                }),
+                Object.defineProperty(u.people, "toString", {
+                  configurable: !0,
+                  enumerable: !0,
+                  writable: !0,
+                  value: function () {
+                    return u.toString(1) + ".people (stub)";
+                  },
+                }),
+                o =
+                  "init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onFeatureFlags setPersonProperties".split(
+                    " ",
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+
+      var POSTHOG_TOKEN = "YOUR_PROJECT_TOKEN"; // paste your PostHog project token here
+      if (POSTHOG_TOKEN !== "YOUR_PROJECT_TOKEN") {
+        posthog.init(POSTHOG_TOKEN, {
+          api_host: "https://eu.i.posthog.com",
+          person_profiles: "always",
+        });
+      }
+    </script>
+
+    <style>
+      :root {
+        --active-accent: #ef4444;
+        --ease-anime: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (min-width: 900px) and (pointer: fine) {
+        html {
+          scroll-snap-type: y proximity;
+        }
+        .world-section {
+          scroll-snap-align: start;
+        }
+      }
+
+      body {
+        background: #050508;
+        color: #f4f5f8;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        line-height: 1.65;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* =========================================================================
+       TOP SCROLL ENERGY BAR & CHAPTER EYECATCH HUD
+       ========================================================================= */
+      .scroll-energy-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.06);
+        z-index: 60;
+      }
+      .scroll-energy-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--active-accent), #ffffff);
+        box-shadow: 0 0 12px var(--active-accent);
+      }
+
+      .chapter-hud {
+        position: fixed;
+        top: 22px;
+        right: 28px;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        background: rgba(7, 8, 13, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-right: 3px solid var(--active-accent);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: border-color 0.5s ease;
+        pointer-events: none;
+      }
+      .chapter-hud .ch-num {
+        color: var(--active-accent);
+        font-weight: 700;
+        transition: color 0.5s ease;
+      }
+      .chapter-hud .ch-name {
+        color: #f8fafc;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .chapter-hud .ch-name.swap {
+        animation: hudIn 0.55s var(--ease-anime) both;
+      }
+      @keyframes hudIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+          filter: blur(4px);
+        }
+      }
+
+      /* =========================================================================
+       FIXED 4-CHAPTER STAGE
+       Chapters 2, 3 and 4 are revealed by a clip-path shape that JS scrubs
+       with the scroll position: slash, iris, wave. Bidirectional and smooth.
+       ========================================================================= */
+      .stage-container {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .world-bg {
+        position: absolute;
+        inset: 0;
+      }
+      #bg-1,
+      #bg-2,
+      #bg-3 {
+        clip-path: circle(0px at 50% 50%);
+      }
+      .px {
+        position: absolute;
+        inset: 0;
+        transform: scale(1.06);
+        will-change: transform;
+      }
+
+      /* Giant outlined kanji watermarks */
+      .kanji {
+        position: absolute;
+        font-family: "Shippori Mincho", serif;
+        font-weight: 800;
+        font-size: min(58vw, 700px);
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
+        pointer-events: none;
+        user-select: none;
+      }
+      .k0 {
+        left: -3%;
+        bottom: -10%;
+        -webkit-text-stroke-color: rgba(239, 68, 68, 0.2);
+      }
+      .k1 {
+        left: 30%;
+        bottom: -12%;
+        -webkit-text-stroke-color: rgba(250, 204, 21, 0.16);
+      }
+      .k2 {
+        right: -4%;
+        top: -6%;
+        -webkit-text-stroke-color: rgba(192, 132, 252, 0.2);
+      }
+      .k3 {
+        left: -2%;
+        bottom: -8%;
+        -webkit-text-stroke-color: rgba(56, 189, 248, 0.2);
+      }
+
+      /* Chapter 1: Naruto */
+      .bg-naruto {
+        background: radial-gradient(
+          circle at 76% 45%,
+          #22070e 0%,
+          #090306 60%,
+          #050204 100%
+        );
+      }
+      .bg-naruto-art {
+        position: absolute;
+        right: 3%;
+        top: 4%;
+        width: min(44vw, 560px);
+        height: 88%;
+        background: url("assets/naruto-itachi.png") center center / contain
+          no-repeat;
+        opacity: 0.9;
+        mask-image: radial-gradient(
+          ellipse 88% 92% at 52% 48%,
+          #000 68%,
+          transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse 88% 92% at 52% 48%,
+          #000 68%,
+          transparent 100%
+        );
+        filter: contrast(1.06) saturate(1.12)
+          drop-shadow(0 16px 36px rgba(0, 0, 0, 0.8));
+      }
+      .bg-naruto-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(6, 3, 5, 0.92) 0%,
+          rgba(8, 3, 6, 0.55) 48%,
+          transparent 100%
+        );
+      }
+
+      /* Chapter 2: Vinland Saga */
+      .bg-vinland {
+        background: linear-gradient(
+          115deg,
+          #090d12 0%,
+          #16130e 55%,
+          #23190c 100%
+        );
+      }
+      .bg-vinland-s2 {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 56vw;
+        height: 100%;
+        background: url("assets/vinland-s2.png") 68% 22% / cover no-repeat;
+        opacity: 0.72;
+        mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.85) 28%,
+          #000 100%
+        );
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.85) 28%,
+          #000 100%
+        );
+      }
+      .bg-vinland-s1 {
+        position: absolute;
+        right: 80%;
+        bottom: 4%;
+        width: min(26vw, 350px);
+        height: 82%;
+        object-fit: contain;
+        object-position: bottom center;
+        opacity: 0.9;
+        filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.85));
+        z-index: 2;
+      }
+
+      /* Chapter 3: Code Geass */
+      .bg-geass {
+        background: #060510;
+      }
+      .bg-geass-art {
+        position: absolute;
+        inset: 0;
+        background: url("assets/code-geass.png") 75% center / cover no-repeat;
+        opacity: 0.82;
+      }
+      .bg-geass-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(6, 5, 16, 0.94) 0%,
+            rgba(9, 7, 24, 0.72) 48%,
+            rgba(9, 7, 24, 0.16) 100%
+          ),
+          linear-gradient(rgba(168, 85, 247, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+        background-size:
+          100% 100%,
+          56px 56px,
+          56px 56px;
+      }
+
+      /* Chapter 4: One Piece */
+      .bg-onepiece {
+        background: #0c1322;
+      }
+      .bg-onepiece-art {
+        position: absolute;
+        right: 3%;
+        bottom: 10%;
+        width: min(50vw, 720px);
+        height: 84%;
+        background: url("assets/one-piece.png") center center / contain
+          no-repeat;
+        opacity: 0.94;
+        filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.65));
+      }
+      .bg-onepiece-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(10, 16, 29, 0.92) 0%,
+          rgba(12, 19, 34, 0.62) 45%,
+          rgba(12, 19, 34, 0.04) 100%
+        );
+      }
+      .waves {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 110px;
+        overflow: hidden;
+        z-index: 2;
+      }
+      .waves svg {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 200%;
+        height: 100%;
+        animation: waveSlide 18s linear infinite;
+      }
+      .waves svg:nth-child(2) {
+        height: 80%;
+        animation-duration: 11s;
+        animation-direction: reverse;
+      }
+      .waves path {
+        fill: rgba(56, 189, 248, 0.16);
+      }
+      .waves svg:nth-child(2) path {
+        fill: rgba(224, 242, 254, 0.1);
+      }
+      @keyframes waveSlide {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      #fxCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+      }
+      .glow {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 560px;
+        height: 560px;
+        margin: -280px 0 0 -280px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--active-accent) 22%, transparent),
+          transparent 66%
+        );
+        mix-blend-mode: screen;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 4;
+        will-change: transform;
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background: radial-gradient(
+          ellipse at 50% 45%,
+          transparent 55%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+      }
+      .grain {
+        position: absolute;
+        inset: -50%;
+        z-index: 6;
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        animation: grainShift 0.9s steps(6) infinite;
+      }
+      @keyframes grainShift {
+        0% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-3%, 2%);
+        }
+        40% {
+          transform: translate(2%, -3%);
+        }
+        60% {
+          transform: translate(-2%, -1%);
+        }
+        80% {
+          transform: translate(3%, 3%);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      @keyframes spinSharingan {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes spinSharinganReverse {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      /* =========================================================================
+       STAGGERED ENTRANCES (visible without JS) + 3D TILT
+       ========================================================================= */
+      .reveal {
+        transition:
+          opacity 0.9s var(--ease-anime),
+          translate 0.9s var(--ease-anime),
+          transform 0.2s ease-out,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.2s ease,
+          color 0.2s ease;
+        transition-delay:
+          calc(var(--d, 0) * 90ms), calc(var(--d, 0) * 90ms), 0s, 0s, 0s, 0s, 0s;
+      }
+      .js .world-section:not(.in-view) .reveal {
+        opacity: 0;
+        translate: 0 30px;
+      }
+      .tilt {
+        transform: perspective(900px) rotateX(var(--rx, 0deg))
+          rotateY(var(--ry, 0deg)) translate(var(--hx, 0px), var(--hy, 0px));
+      }
+
+      /* =========================================================================
+       CHAPTER PORTAL DOCK (Bottom Center)
+       ========================================================================= */
+      .world-dock {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: rgba(7, 8, 13, 0.86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
+      }
+      .mini-portal {
+        position: relative;
+        width: 72px;
+        height: 46px;
+        border: 1.5px solid rgba(255, 255, 255, 0.25);
+        background-color: #0d0f16;
+        background-size: cover;
+        background-position: center;
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          transform 0.3s var(--ease-anime),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          width 0.35s var(--ease-anime);
+      }
+      .mini-portal::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 35%,
+          rgba(0, 0, 0, 0.82) 100%
+        );
+      }
+      .mini-portal span {
+        position: absolute;
+        bottom: 3px;
+        left: 6px;
+        right: 6px;
+        z-index: 2;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #f8fafc;
+        text-transform: uppercase;
+        text-align: left;
+      }
+      .mini-portal:hover {
+        transform: translateY(-5px) scale(1.06);
+        border-color: #ffffff;
+      }
+      .mini-portal.active {
+        width: 96px;
+        transform: translateY(-5px);
+      }
+      .portal-0 {
+        background-image: url("assets/naruto-itachi.png");
+        clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+      }
+      .portal-0.active {
+        border-color: #ef4444;
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.65);
+      }
+      .portal-1 {
+        background-image: url("assets/vinland-s2.png");
+        border-radius: 3px;
+      }
+      .portal-1.active {
+        border-color: #eab308;
+        box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
+      }
+      .portal-2 {
+        background-image: url("assets/code-geass.png");
+        clip-path: polygon(
+          8px 0,
+          calc(100% - 8px) 0,
+          100% 50%,
+          calc(100% - 8px) 100%,
+          8px 100%,
+          0 50%
+        );
+      }
+      .portal-2.active {
+        border-color: #a855f7;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.65);
+      }
+      .portal-3 {
+        background-image: url("assets/one-piece.png");
+        border: 2px solid #ffffff;
+        box-shadow: 3px 3px 0px #000000;
+      }
+      .portal-3.active {
+        border-color: #38bdf8;
+        box-shadow: 3px 3px 0px #38bdf8;
+      }
+      .dock-divider {
+        width: 1px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.16);
+        margin: 0 2px;
+      }
+      .ats-mini-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: #e2e8f0;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        padding: 8px 11px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+      }
+      .ats-mini-btn:hover {
+        background: #f8fafc;
+        color: #05060a;
+      }
+
+      /* =========================================================================
+       SHARED LAYOUT SHELL
+       ========================================================================= */
+      main {
+        position: relative;
+        z-index: 10;
+      }
+      .world-section {
+        position: relative;
+        min-height: 100vh;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 96px 28px 136px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .content-column {
+        max-width: 600px;
+      }
+
+      /* =========================================================================
+       CHAPTER 1: NARUTO
+       ========================================================================= */
+      .world-naruto .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f87171;
+        margin-bottom: 14px;
+      }
+      .spinning-sharingan-badge {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+        display: inline-block;
+        animation: spinSharingan 7s linear infinite;
+        filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8));
+      }
+      .world-naruto h1 {
+        font-family: "Shippori Mincho", serif;
+        font-size: clamp(3.1rem, 6.5vw, 5.1rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        text-shadow: 0 4px 28px rgba(220, 38, 38, 0.45);
+        margin-bottom: 12px;
+      }
+      .world-naruto h1 .w {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .world-naruto h1 .ch {
+        display: inline-block;
+        animation: chIn 1s var(--ease-anime) both;
+        animation-delay: calc(var(--i) * 55ms + 250ms);
+      }
+      @keyframes chIn {
+        from {
+          opacity: 0;
+          transform: translateY(46px) rotate(7deg);
+          filter: blur(8px);
+        }
+      }
+      .world-naruto h1:hover {
+        animation: glitch 0.45s steps(2) 1;
+      }
+      @keyframes glitch {
+        0% {
+          text-shadow:
+            -4px 0 #22d3ee,
+            4px 0 #ef4444;
+        }
+        50% {
+          text-shadow:
+            4px 1px #22d3ee,
+            -4px -1px #ef4444;
+        }
+        100% {
+          text-shadow: 0 4px 28px rgba(220, 38, 38, 0.45);
+        }
+      }
+      .world-naruto .role-line {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.95rem;
+        color: #fca5a5;
+        margin-bottom: 22px;
+      }
+      .world-naruto .summary-scroll {
+        position: relative;
+        background: rgba(12, 5, 8, 0.84);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-left: 3px solid #ef4444;
+        border-top: 1px solid rgba(239, 68, 68, 0.28);
+        border-bottom: 1px solid rgba(239, 68, 68, 0.28);
+        padding: 20px 24px;
+        color: #f3f4f6;
+        font-size: 0.98rem;
+        margin-bottom: 30px;
+        overflow: hidden;
+      }
+      .world-naruto .summary-scroll::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(transparent, #fecaca, transparent);
+        animation: scan 3.4s ease-in-out infinite;
+      }
+      @keyframes scan {
+        0%,
+        100% {
+          transform: translateY(-100%);
+        }
+        50% {
+          transform: translateY(100%);
+        }
+      }
+      .btn-row-naruto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .btn-sharingan {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 22px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        background: rgba(18, 6, 10, 0.88);
+        border: 1.5px solid rgba(239, 68, 68, 0.65);
+        clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        overflow: hidden;
+        z-index: 1;
+      }
+      .btn-sharingan::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.24) 50%,
+          transparent 70%
+        );
+        transform: translateX(-120%);
+        transition: transform 0.7s var(--ease-anime);
+        pointer-events: none;
+      }
+      .btn-sharingan:hover::after {
+        transform: translateX(120%);
+      }
+      .btn-sharingan .btn-eye-bg {
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        width: 68px;
+        height: 68px;
+        margin-top: -34px;
+        object-fit: contain;
+        opacity: 0.36;
+        z-index: -1;
+        pointer-events: none;
+        animation: spinSharingan 12s linear infinite;
+        transition: opacity 0.25s ease;
+      }
+      .btn-sharingan.shisui-eye .btn-eye-bg {
+        animation: spinSharinganReverse 10s linear infinite;
+      }
+      .btn-sharingan:hover {
+        transform: translateY(-3px);
+        border-color: #fca5a5;
+        box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+        background: rgba(153, 27, 27, 0.92);
+      }
+      .btn-sharingan:hover .btn-eye-bg {
+        opacity: 0.72;
+      }
+      .btn-sharingan.jarvis-featured {
+        border-color: #f87171;
+        background: rgba(127, 29, 29, 0.78);
+      }
+      .scroll-cue {
+        position: absolute;
+        left: 28px;
+        bottom: 118px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        color: #fca5a5;
+        transition: opacity 0.4s ease;
+      }
+      .scroll-cue.hide {
+        opacity: 0;
+      }
+      .scroll-cue i {
+        width: 1px;
+        height: 46px;
+        background: linear-gradient(#ef4444, transparent);
+        transform-origin: top;
+        animation: cue 1.9s ease-in-out infinite;
+      }
+      @keyframes cue {
+        0% {
+          transform: scaleY(0);
+          opacity: 1;
+        }
+        55% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleY(1);
+          opacity: 0;
+        }
+      }
+
+      /* =========================================================================
+       CHAPTER 2: VINLAND SAGA
+       ========================================================================= */
+      .world-vinland .eyebrow {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 1.18rem;
+        letter-spacing: 0.06em;
+        color: #facc15;
+        margin-bottom: 6px;
+      }
+      .world-vinland h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.6rem, 5vw, 3.8rem);
+        font-weight: 700;
+        line-height: 1.05;
+        color: #fef9c3;
+        margin-bottom: 24px;
+      }
+      .world-vinland h2::after {
+        content: "";
+        display: block;
+        height: 2px;
+        width: 0;
+        margin-top: 10px;
+        background: linear-gradient(90deg, #facc15, transparent);
+        transition: width 1.4s var(--ease-anime) 0.3s;
+      }
+      .world-vinland.in-view h2::after,
+      html:not(.js) .world-vinland h2::after {
+        width: 200px;
+      }
+      .vinland-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .vinland-card {
+        background: rgba(18, 15, 11, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(234, 179, 8, 0.28);
+        border-left: 4px solid #ca8a04;
+        padding: 20px 24px;
+        position: relative;
+        cursor: pointer;
+      }
+      .vinland-card::after {
+        content: "ᛟ";
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        font-size: 0.9rem;
+        color: rgba(234, 179, 8, 0.35);
+        transition:
+          transform 0.8s var(--ease-anime),
+          color 0.3s ease;
+      }
+      .vinland-card:hover {
+        border-color: #facc15;
+        --hx: 6px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+      .vinland-card:hover::after {
+        transform: rotate(180deg);
+        color: #facc15;
+      }
+      .vinland-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.38rem;
+        font-weight: 700;
+        color: #fef08a;
+        margin-bottom: 6px;
+        padding-right: 22px;
+      }
+      .vinland-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .vinland-card li {
+        font-size: 0.89rem;
+        color: #e7e5e4;
+        padding-left: 14px;
+        position: relative;
+      }
+      .vinland-card li::before {
+        content: "›";
+        position: absolute;
+        left: 0;
+        color: #eab308;
+        font-weight: 700;
+      }
+      .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .case-cta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #facc15;
+        background: none;
+        border: 0;
+        padding: 6px 2px;
+        cursor: pointer;
+        opacity: 0.8;
+        transition:
+          opacity 0.2s ease,
+          letter-spacing 0.3s var(--ease-anime);
+      }
+      .vinland-card:hover .case-cta,
+      .case-cta:focus-visible {
+        opacity: 1;
+        letter-spacing: 0.2em;
+      }
+      .btn-shield {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #fef08a;
+        background: rgba(202, 138, 4, 0.18);
+        border: 1px solid rgba(250, 204, 21, 0.45);
+        clip-path: polygon(
+          0 0,
+          calc(100% - 8px) 0,
+          100% 8px,
+          100% 100%,
+          8px 100%,
+          0 calc(100% - 8px)
+        );
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .btn-shield:hover {
+        background: #eab308;
+        color: #14110d;
+      }
+      .vinland-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .vinland-tags span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: #d6d3d1;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2px 8px;
+        border: 1px solid rgba(234, 179, 8, 0.22);
+      }
+
+      /* =========================================================================
+       CHAPTER 3: CODE GEASS
+       ========================================================================= */
+      .world-geass .eyebrow {
+        font-family: "Orbitron", sans-serif;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        color: #c084fc;
+        margin-bottom: 10px;
+        min-height: 2.6em;
+      }
+      .world-geass .eyebrow.typing::after {
+        content: "▌";
+        margin-left: 3px;
+        animation: blink 0.7s steps(2) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .world-geass h2 {
+        font-family: "Cinzel", serif;
+        font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+        font-weight: 700;
+        color: #f3e8ff;
+        letter-spacing: 0.03em;
+        margin-bottom: 24px;
+      }
+      .geass-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .geass-plate {
+        position: relative;
+        background: rgba(11, 8, 26, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        clip-path: polygon(
+          16px 0,
+          100% 0,
+          100% calc(100% - 16px),
+          calc(100% - 16px) 100%,
+          0 100%,
+          0 16px
+        );
+        padding: 22px 26px;
+      }
+      .geass-plate::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -70%;
+        height: 60%;
+        background: linear-gradient(
+          transparent,
+          rgba(168, 85, 247, 0.2),
+          transparent
+        );
+        pointer-events: none;
+        transition: top 0.9s var(--ease-anime);
+      }
+      .geass-plate:hover {
+        border-color: #f43f5e;
+        --hy: -3px;
+        box-shadow: 0 12px 30px rgba(168, 85, 247, 0.22);
+      }
+      .geass-plate:hover::before {
+        top: 115%;
+      }
+      .geass-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+        padding-bottom: 8px;
+      }
+      .geass-top h3 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .geass-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        color: #f43f5e;
+      }
+      .geass-plate ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .geass-plate li {
+        font-size: 0.9rem;
+        color: #ddd6fe;
+        padding-left: 16px;
+        position: relative;
+      }
+      .geass-plate li::before {
+        content: "◆";
+        position: absolute;
+        left: 0;
+        font-size: 0.65rem;
+        top: 4px;
+        color: #f43f5e;
+      }
+
+      /* =========================================================================
+       CHAPTER 4: ONE PIECE
+       ========================================================================= */
+      .world-onepiece .eyebrow {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: #facc15;
+        color: #090d16;
+        padding: 3px 10px;
+        border: 2px solid #090d16;
+        box-shadow: 3px 3px 0 #090d16;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+      }
+      .world-onepiece h2 {
+        font-family: "Bangers", cursive;
+        font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+        letter-spacing: 0.05em;
+        line-height: 1;
+        color: #ffffff;
+        text-shadow:
+          3px 3px 0 #090d16,
+          5px 5px 0 #ef4444;
+        margin-bottom: 24px;
+      }
+      .manga-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .manga-panel {
+        background:
+          radial-gradient(rgba(56, 189, 248, 0.16) 1.2px, transparent 1.5px) 0
+            0 / 9px 9px,
+          rgba(11, 18, 34, 0.9);
+        border: 2.5px solid #f8fafc;
+        box-shadow: 6px 6px 0 #050811;
+        padding: 18px 20px;
+      }
+      .manga-panel:hover {
+        --hx: -3px;
+        --hy: -3px;
+        box-shadow: 9px 9px 0 #38bdf8;
+      }
+      .manga-panel h3 {
+        font-family: "Bangers", cursive;
+        font-size: 1.35rem;
+        letter-spacing: 0.05em;
+        color: #facc15;
+        margin-bottom: 6px;
+      }
+      .manga-panel p {
+        font-size: 0.88rem;
+        color: #f1f5f9;
+      }
+      .btn-row-manga {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .btn-manga {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #090d16;
+        background: #facc15;
+        border: 2.5px solid #090d16;
+        box-shadow: 4px 4px 0 #ffffff;
+      }
+      .btn-manga:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 #ffffff;
+      }
+      .btn-manga.alt {
+        background: #38bdf8;
+      }
+
+      /* =========================================================================
+       CASE-STUDY DRAWER
+       ========================================================================= */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(3, 4, 8, 0.72);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 90;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .case-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(520px, 94vw);
+        height: 100vh;
+        background: #0b0d14;
+        border-left: 2px solid var(--active-accent);
+        z-index: 100;
+        padding: 36px 28px;
+        overflow-y: auto;
+        transform: translateX(102%);
+        visibility: hidden;
+        transition:
+          transform 0.42s var(--ease-anime),
+          visibility 0s linear 0.42s;
+        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+      }
+      .case-drawer.open {
+        transform: translateX(0);
+        visibility: visible;
+        transition:
+          transform 0.42s var(--ease-anime),
+          visibility 0s;
+      }
+      .drawer-close {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #f8fafc;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .drawer-close:hover {
+        background: var(--active-accent);
+        color: #05060a;
+        border-color: var(--active-accent);
+      }
+      .drawer-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        color: var(--active-accent);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .case-drawer h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        line-height: 1.1;
+        color: #fef9c3;
+        margin-bottom: 18px;
+        padding-right: 70px;
+      }
+      .drawer-block {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .drawer-block h4 {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        margin-bottom: 8px;
+      }
+      .drawer-block ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .drawer-block li {
+        font-size: 0.9rem;
+        color: #e2e8f0;
+        padding-left: 14px;
+        position: relative;
+      }
+      .drawer-block li::before {
+        content: "›";
+        position: absolute;
+        left: 0;
+        color: var(--active-accent);
+        font-weight: 700;
+      }
+
+      /* =========================================================================
+       RECRUITER (ATS) MODE: zero animation, zero distracting backgrounds
+       ========================================================================= */
+      body.ats-mode {
+        background: #0b0d12;
+      }
+      body.ats-mode .stage-container,
+      body.ats-mode .chapter-hud,
+      body.ats-mode .scroll-cue,
+      body.ats-mode .btn-eye-bg,
+      body.ats-mode .spinning-sharingan-badge {
+        display: none !important;
+      }
+      body.ats-mode .world-section {
+        min-height: auto;
+        padding: 44px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      body.ats-mode .content-column,
+      body.ats-mode .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        filter: none !important;
+        pointer-events: auto !important;
+        max-width: 820px;
+      }
+      body.ats-mode .world-naruto h1 .ch {
+        animation: none !important;
+      }
+      body.ats-mode h1,
+      body.ats-mode h2,
+      body.ats-mode h3 {
+        font-family: "Plus Jakarta Sans", sans-serif !important;
+        text-shadow: none !important;
+        letter-spacing: -0.02em !important;
+      }
+      body.ats-mode .btn-sharingan,
+      body.ats-mode .btn-shield,
+      body.ats-mode .btn-manga,
+      body.ats-mode .geass-plate,
+      body.ats-mode .manga-panel {
+        clip-path: none !important;
+        box-shadow: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: #f8fafc !important;
+      }
+      body.ats-mode .world-section::before {
+        display: none;
+      }
+
+      @media (max-width: 820px) {
+        .chapter-hud {
+          top: 12px;
+          right: 12px;
+          font-size: 0.62rem;
+          padding: 6px 10px;
+        }
+        .bg-naruto-art,
+        .bg-geass-art,
+        .bg-onepiece-art,
+        .bg-vinland-s2 {
+          width: 100vw;
+          opacity: 0.34;
+        }
+        .bg-vinland-s1 {
+          display: none;
+        }
+        .world-dock {
+          width: calc(100vw - 24px);
+          justify-content: center;
+          padding: 6px 8px;
+          gap: 6px;
+        }
+        .mini-portal {
+          width: 56px;
+          height: 38px;
+        }
+        .mini-portal.active {
+          width: 72px;
+        }
+        .world-section {
+          padding-inline: 20px;
+        }
+        .scroll-cue {
+          left: 20px;
+        }
+        .kanji {
+          font-size: 90vw;
+        }
+        .glow {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          transition: opacity 0.4s ease !important;
+        }
+        .js .world-section:not(.in-view) .reveal {
+          translate: none;
+        }
+        .world-naruto h1 .ch,
+        .grain,
+        .waves svg,
+        .scroll-cue i,
+        .spinning-sharingan-badge,
+        .btn-eye-bg {
+          animation: none !important;
+        }
+      }
+
+      /* Clean 1-Page ATS Print Output */
+      @media print {
+        .stage-container,
+        .world-dock,
+        .chapter-hud,
+        .scroll-energy-track,
+        .scroll-cue,
+        .case-drawer,
+        .drawer-backdrop,
+        .case-cta {
+          display: none !important;
+        }
+        body {
+          background: #ffffff !important;
+          color: #111827 !important;
+          font-size: 10pt;
+        }
+        .world-section {
+          min-height: auto !important;
+          padding: 10px 0 !important;
+          display: block !important;
+        }
+        .content-column {
+          max-width: 100% !important;
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          translate: none !important;
+        }
+        .world-naruto h1 .ch {
+          animation: none !important;
+        }
+        .summary-scroll,
+        .vinland-card,
+        .geass-plate,
+        .manga-panel {
+          background: #ffffff !important;
+          border: 1px solid #d1d5db !important;
+          clip-path: none !important;
+          box-shadow: none !important;
+          color: #111827 !important;
+          padding: 10px 14px !important;
+          margin-bottom: 10px !important;
+          break-inside: avoid;
+          transform: none !important;
+        }
+        h1,
+        h2,
+        h3,
+        p,
+        li,
+        span,
+        a {
+          color: #111827 !important;
+          text-shadow: none !important;
+          font-family: "Plus Jakarta Sans", sans-serif !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <!-- TOP ENERGY PROGRESS BAR -->
+    <div class="scroll-energy-track" aria-hidden="true">
+      <div class="scroll-energy-fill" id="scrollFill"></div>
+    </div>
+
+    <!-- CHAPTER EYECATCH HUD -->
+    <div class="chapter-hud" id="chapterHud" aria-hidden="true">
+      <span class="ch-num" id="hudNum">CH. 01</span>
+      <span class="ch-name" id="hudName">KONOHA // INTRO</span>
+    </div>
+
+    <!-- 4-CHAPTER LAYERED STAGE -->
+    <div class="stage-container" aria-hidden="true">
+      <div class="world-bg bg-naruto" id="bg-0">
+        <div class="px">
+          <div class="bg-naruto-art"></div>
+          <div class="bg-naruto-scrim"></div>
+          <div class="kanji k0">忍</div>
+        </div>
+      </div>
+
+      <div class="world-bg bg-vinland" id="bg-1">
+        <div class="px">
+          <div class="bg-vinland-s2"></div>
+          <img
+            class="bg-vinland-s1"
+            id="thorfinnS1Cutout"
+            src="assets/vinland-s1.png"
+            alt=""
+          />
+          <div class="kanji k1">戦</div>
+        </div>
+      </div>
+
+      <div class="world-bg bg-geass" id="bg-2">
+        <div class="px">
+          <div class="bg-geass-art"></div>
+          <div class="bg-geass-scrim"></div>
+          <div class="kanji k2">絶</div>
+        </div>
+      </div>
+
+      <div class="world-bg bg-onepiece" id="bg-3">
+        <div class="px">
+          <div class="bg-onepiece-art"></div>
+          <div class="bg-onepiece-scrim"></div>
+          <div class="kanji k3">海</div>
+        </div>
+        <div class="waves">
+          <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <path
+              d="M0 60 Q180 14 360 60 T720 60 T1080 60 T1440 60 T1800 60 T2160 60 T2520 60 T2880 60 V120 H0Z"
+            />
+          </svg>
+          <svg viewBox="0 0 2880 120" preserveAspectRatio="none">
+            <path
+              d="M0 66 Q180 26 360 66 T720 66 T1080 66 T1440 66 T1800 66 T2160 66 T2520 66 T2880 66 V120 H0Z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <canvas id="fxCanvas"></canvas>
+      <div class="glow" id="glow"></div>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+    </div>
+
+    <!-- CHAPTER PORTAL DOCK -->
+    <nav class="world-dock" aria-label="Chapters">
+      <button
+        class="mini-portal portal-0 active"
+        data-target="sec-0"
+        title="Chapter 1: Intro"
+        aria-label="Chapter 1: Intro"
+      >
+        <span>Intro</span>
+      </button>
+      <button
+        class="mini-portal portal-1"
+        data-target="sec-1"
+        title="Chapter 2: Shipped Builds"
+        aria-label="Chapter 2: Shipped Builds"
+      >
+        <span>Builds</span>
+      </button>
+      <button
+        class="mini-portal portal-2"
+        data-target="sec-2"
+        title="Chapter 3: Experience"
+        aria-label="Chapter 3: Experience"
+      >
+        <span>Career</span>
+      </button>
+      <button
+        class="mini-portal portal-3"
+        data-target="sec-3"
+        title="Chapter 4: Arsenal & Education"
+        aria-label="Chapter 4: Arsenal and Education"
+      >
+        <span>Arsenal</span>
+      </button>
+      <div class="dock-divider"></div>
+      <button class="ats-mini-btn" id="printPdfBtn" data-track="print_ats_pdf">
+        PDF ↓
+      </button>
+      <button
+        class="ats-mini-btn"
+        id="modeToggleBtn"
+        data-track="toggle_ats_mode"
+      >
+        ATS
+      </button>
+    </nav>
+
+    <main>
+      <!-- CHAPTER 1: NARUTO -->
+      <section
+        class="world-section world-naruto in-view"
+        id="sec-0"
+        data-world="0"
+      >
+        <div class="content-column">
+          <div class="eyebrow reveal" style="--d: 0">
+            <img
+              class="spinning-sharingan-badge js-clean-itachi"
+              src="assets/sharingan-itachi.png"
+              alt=""
+            />
+            <span>C# SOFTWARE ENGINEER · TBILISI</span>
+          </div>
+          <h1 id="nameTitle">Nika Chachua</h1>
+          <p class="role-line reveal" style="--d: 3">
+            .NET 8 Backend · Guardrail-Enforced AI Agents · Native Android
+          </p>
+
+          <div class="summary-scroll reveal" style="--d: 4">
+            Backend and AI systems engineer specializing in
+            <strong>C# (.NET 8, ASP.NET Core, Entity Framework Core)</strong>
+            Experienced in building transactional REST APIs, guardrail-enforced
+            multi-step AI orchestrators, and low-latency real-time diagnostics
+            tools.
+          </div>
+
+          <div class="btn-row-naruto">
+            <a
+              href="https://nika431.github.io/Jarvis/"
+              target="_blank"
+              rel="noopener"
+              class="btn-sharingan jarvis-featured reveal"
+              style="--d: 5"
+              data-track="intro_jarvis_web"
+            >
+              <img
+                class="btn-eye-bg js-clean-itachi"
+                src="assets/sharingan-itachi.png"
+                alt=""
+              />
+              <span>Jarvis Web Page ↗</span>
+            </a>
+            <a
+              href="mailto:chachuanika08@gmail.com"
+              class="btn-sharingan shisui-eye reveal"
+              style="--d: 6"
+              data-track="contact_email"
+            >
+              <img
+                class="btn-eye-bg js-clean-shisui"
+                src="assets/sharingan-shisui.png"
+                alt=""
+              />
+              <span>chachuanika08@gmail.com</span>
+            </a>
+            <a
+              href="https://github.com/nika431"
+              target="_blank"
+              rel="noopener"
+              class="btn-sharingan reveal"
+              style="--d: 7"
+              data-track="contact_github"
+            >
+              <img
+                class="btn-eye-bg js-clean-itachi"
+                src="assets/sharingan-itachi.png"
+                alt=""
+              />
+              <span>GitHub / nika431 ↗</span>
+            </a>
+            <a
+              href="tel:+995591950711"
+              class="btn-sharingan shisui-eye reveal"
+              style="--d: 8"
+              data-track="contact_phone"
+            >
+              <img
+                class="btn-eye-bg js-clean-shisui"
+                src="assets/sharingan-shisui.png"
+                alt=""
+              />
+              <span>+995 591 95 07 11</span>
+            </a>
+            <!-- LinkedIn: replace your-exact-handle with your real handle, then delete the "hidden" attribute. -->
+            <a
+              hidden
+              href="https://linkedin.com/in/your-exact-handle"
+              target="_blank"
+              rel="noopener"
+              class="btn-sharingan reveal"
+              style="--d: 9"
+              data-track="contact_linkedin"
+            >
+              <img
+                class="btn-eye-bg js-clean-itachi"
+                src="assets/sharingan-itachi.png"
+                alt=""
+              />
+              <span>LinkedIn ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <i></i><span>SCROLL</span>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: VINLAND SAGA — PROJECTS -->
+      <section class="world-section world-vinland" id="sec-1" data-world="1">
+        <div class="content-column">
+          <div class="eyebrow reveal" style="--d: 0">
+            From Chaos to Precision
+          </div>
+          <h2 class="reveal" style="--d: 1">Shipped Systems</h2>
+
+          <div class="vinland-stack">
+            <article
+              class="vinland-card tilt reveal"
+              style="--d: 2"
+              data-dossier="jarvis"
+            >
+              <h3>
+                Jarvis — Guardrail-Enforced Android Voice &amp; Screen Agent
+              </h3>
+              <ul>
+                <li>
+                  Architected a multi-step AI agent orchestrator guarded by a
+                  <strong
+                    >2-layer permission defense for security measures</strong
+                  >
+                  (dynamic tool pruning + runtime switch verification) and
+                  <strong>60 second single use confirmation drafts</strong> for
+                  high risk actions.
+                </li>
+                <li>
+                  Engineered a
+                  <strong
+                    >prompt-injection defense (tainted turn isolation)</strong
+                  >
+                  blocking unconfirmed tool execution after ingesting external
+                  text, paired with a
+                  <strong>25 requests/min rate limiter</strong>,
+                  <strong>12-step / 150-second execution bounds</strong>, and a
+                  <strong>40 MB offline Vosk wake-word engine</strong>.
+                </li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  href="https://github.com/nika431"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-shield"
+                  data-track="proj_jarvis"
+                >
+                  Inspect Repository ↗
+                </a>
+                <button
+                  type="button"
+                  class="case-cta"
+                  data-track="dossier_jarvis"
+                >
+                  CASE STUDY ›
+                </button>
+              </div>
+              <div class="vinland-tags">
+                <span>Kotlin</span><span>Jetpack Compose</span
+                ><span>Gemini API</span><span>Vosk</span>
+              </div>
+            </article>
+
+            <article
+              class="vinland-card tilt reveal"
+              style="--d: 3"
+              data-dossier="foodoracle"
+            >
+              <h3>FoodOracle — Food Waste &amp; Inventory API</h3>
+              <ul>
+                <li>
+                  Built a web site for school contest to help people with food
+                  waste by allowing them to share their inventory with others
+                  and see
+                  <strong>other peoples inventory</strong>
+                  (apologies upfront since i was unexperienced could not manage
+                  push both front and backend code in same repository, so i had
+                  to split them into two separate repositories).
+                </li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  href="https://github.com/nika431/FoodOracle"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-shield"
+                  data-track="proj_foodoracle"
+                >
+                  github.com/nika431/FoodOracle ↗
+                </a>
+                <button
+                  type="button"
+                  class="case-cta"
+                  data-track="dossier_foodoracle"
+                >
+                  CASE STUDY ›
+                </button>
+              </div>
+              <div class="vinland-tags">
+                <span>C#</span><span>.NET 8</span><span>ASP.NET Core</span
+                ><span>EF Core</span><span>SQL</span><span>JWT</span>
+              </div>
+            </article>
+
+            <article
+              class="vinland-card tilt reveal"
+              style="--d: 4"
+              data-dossier="eventhub"
+            >
+              <h3>EventHub — Event &amp; Participant Management API</h3>
+              <ul>
+                <li>
+                  Developed normalized relational schemas and paginated/filtered
+                  REST endpoints for event creation, participant registration,
+                  and role-based access control. idea.
+                </li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  href="https://github.com/nika431/EventHub"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-shield"
+                  data-track="proj_eventhub"
+                >
+                  github.com/nika431/EventHub ↗
+                </a>
+                <button
+                  type="button"
+                  class="case-cta"
+                  data-track="dossier_eventhub"
+                >
+                  CASE STUDY ›
+                </button>
+              </div>
+              <div class="vinland-tags">
+                <span>C#</span><span>ASP.NET Core Web API</span
+                ><span>EF Core</span><span>SQL</span>
+              </div>
+            </article>
+
+            <article
+              class="vinland-card tilt reveal"
+              style="--d: 5"
+              data-dossier="whystuck"
+            >
+              <h3>
+                WhyStuck (OverwatchAgent) — Real-Time PC Diagnostics Agent
+              </h3>
+              <ul>
+                <li>
+                  Built a real-time system telemetry agent streaming live CPU,
+                  RAM, and process health metrics over.it was built by group of
+                  5 people and we managed to finish it in 2 days and sadly it
+                  was not nominated since the existince of codex overweighted
+                  our
+                  <strong>SignalR hubs</strong> with bilingual
+                  (English/Georgian) support.
+                </li>
+              </ul>
+              <div class="card-actions">
+                <span></span>
+                <button
+                  type="button"
+                  class="case-cta"
+                  data-track="dossier_whystuck"
+                >
+                  CASE STUDY ›
+                </button>
+              </div>
+              <div class="vinland-tags">
+                <span>C#</span><span>.NET 8</span><span>SignalR</span
+                ><span>JavaScript</span
+                ><span>Hackathon Prototype · Oct 2026</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: CODE GEASS — EXPERIENCE & PROGRAMS -->
+      <section class="world-section world-geass" id="sec-2" data-world="2">
+        <div class="content-column">
+          <div class="eyebrow reveal" style="--d: 0" data-type>
+            TACTICAL EXECUTION LOG // PRODUCTION &amp; SPRINT DELIVERY
+          </div>
+          <h2 class="reveal" style="--d: 1">Experience &amp; Programs</h2>
+
+          <div class="geass-stack">
+            <article class="geass-plate tilt reveal" style="--d: 2">
+              <div class="geass-top">
+                <h3>
+                  Software Engineering Intern — Space International &amp; TBC
+                  Bank
+                </h3>
+                <span class="geass-date">TBILISI · JUL 2024 – AUG 2024</span>
+              </div>
+              <ul>
+                <li>
+                  Completed an 8-week intensive engineering program focused on
+                  mobile banking architecture, backend API integration, and
+                  agile sprint delivery across cross-functional teams.
+                </li>
+                <li>
+                  Built and tested service endpoints following production
+                  code-review, security, and error-handling standards.
+                </li>
+              </ul>
+            </article>
+
+            <!-- Confirm the exact dates and your role for this entry. -->
+            <article class="geass-plate tilt reveal" style="--d: 3">
+              <div class="geass-top">
+                <h3>TBC Uzbekistan (Space)</h3>
+                <span class="geass-date">~3 MONTHS</span>
+              </div>
+              <ul>
+                <li>
+                  Worked about three months with the Space team at TBC
+                  Uzbekistan, then stepped away to commit to a full
+                  university-preparation year ahead of enrolling at TSU in 2026.
+                </li>
+              </ul>
+            </article>
+
+            <article class="geass-plate tilt reveal" style="--d: 4">
+              <div class="geass-top">
+                <h3>AI4Good Incubator Participant — Teens in AI</h3>
+                <span class="geass-date">REMOTE · JUN 2025 – AUG 2025</span>
+              </div>
+              <ul>
+                <li>
+                  Designed and pitched an AI-driven sustainability prototype
+                  across 4 iterative product sprints, validating
+                  problem-solution fit and technical feasibility.
+                </li>
+              </ul>
+            </article>
+
+            <article class="geass-plate tilt reveal" style="--d: 5">
+              <div class="geass-top">
+                <h3>Winter IT Camp Participant — DataArt</h3>
+                <span class="geass-date">TBILISI · FEB 2025</span>
+              </div>
+              <ul>
+                <li>
+                  Completed 20+ hours of hands-on workshops covering backend
+                  software architecture, relational database optimization, and
+                  production debugging.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: ONE PIECE — SKILLS, EDUCATION & LANGUAGES -->
+      <section class="world-section world-onepiece" id="sec-3" data-world="3">
+        <div class="content-column">
+          <div class="eyebrow reveal" style="--d: 0">
+            GRAND LINE TECH STACK &amp; CREDENTIALS
+          </div>
+          <h2 class="reveal" style="--d: 1">Skills &amp; Education</h2>
+
+          <div class="manga-grid">
+            <div class="manga-panel tilt reveal" style="--d: 2">
+              <h3>Languages</h3>
+              <p>C#, Python, SQL, Kotlin, JavaScript, HTML, CSS</p>
+            </div>
+            <div class="manga-panel tilt reveal" style="--d: 3">
+              <h3>Backend &amp; Frameworks</h3>
+              <p>
+                .NET 8, ASP.NET Core Web API, Entity Framework Core, SignalR,
+                RESTful APIs, JWT Authentication
+              </p>
+            </div>
+            <div class="manga-panel tilt reveal" style="--d: 4">
+              <h3>AI &amp; Agentic Systems</h3>
+              <p>
+                LLM Function/Tool Calling, Prompt-Injection Guardrails, Gemini
+                API, Offline Speech Recognition (Vosk)
+              </p>
+            </div>
+            <div class="manga-panel tilt reveal" style="--d: 5">
+              <h3>Databases &amp; Tools</h3>
+              <p>
+                PostgreSQL, SQLite, Git, GitHub, Swagger/OpenAPI, Jetpack
+                Compose, Android SDK
+              </p>
+            </div>
+          </div>
+
+          <div class="manga-panel tilt reveal" style="--d: 6">
+            <h3>Ivane Javakhishvili Tbilisi State University (TSU)</h3>
+            <p>
+              <strong>B.Sc. in Computer Science</strong> (2026 – Present) ·
+              Tbilisi, Georgia
+            </p>
+            <p style="margin-top: 6px">
+              <strong>Languages:</strong> Georgian (Native) · English (B2) ·
+              Russian (B2)
+            </p>
+          </div>
+
+          <div class="btn-row-manga">
+            <a
+              href="mailto:chachuanika08@gmail.com"
+              class="btn-manga reveal"
+              style="--d: 7"
+              data-track="footer_email"
+            >
+              Send Email ↗
+            </a>
+            <a
+              href="https://github.com/nika431"
+              target="_blank"
+              rel="noopener"
+              class="btn-manga alt reveal"
+              style="--d: 8"
+              data-track="footer_github"
+            >
+              GitHub Profile ↗
+            </a>
+            <!-- LinkedIn: set your real handle, then delete the "hidden" attribute. -->
+            <a
+              hidden
+              href="https://linkedin.com/in/your-exact-handle"
+              target="_blank"
+              rel="noopener"
+              class="btn-manga reveal"
+              style="--d: 9"
+              data-track="footer_linkedin"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside
+      class="case-drawer"
+      id="caseDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      aria-hidden="true"
+    >
+      <button class="drawer-close" id="drawerClose">ESC ×</button>
+      <div class="drawer-kicker" id="drawerKicker">PROJECT DOSSIER</div>
+      <h3 id="drawerTitle"></h3>
+      <div class="drawer-block">
+        <h4>Architecture &amp; Engineering Decisions</h4>
+        <ul id="drawerBullets"></ul>
+      </div>
+      <div class="drawer-block">
+        <h4>Hard Tradeoff Solved</h4>
+        <p id="drawerTradeoff" style="font-size: 0.9rem; color: #f1f5f9"></p>
+      </div>
+      <div class="drawer-block">
+        <h4>Stack</h4>
+        <div class="vinland-tags" id="drawerTags"></div>
+      </div>
+      <a
+        id="drawerLink"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        class="btn-shield"
+      >
+        Open Repository ↗
+      </a>
+    </aside>
+
+    <script>
+      (function () {
+        /* =====================================================================
+         0. TRANSPARENCY & BORDER CLEANER FOR SCREENSHOT PNGS
+         ===================================================================== */
+        function stripLightBackground(
+          src,
+          topCropRatio,
+          isThorfinnS1,
+          callback,
+        ) {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            const cropY = Math.floor(img.height * topCropRatio);
+            const cw = img.width;
+            const ch = img.height - cropY;
+            const c = document.createElement("canvas");
+            c.width = cw;
+            c.height = ch;
+            const cx = c.getContext("2d");
+            cx.drawImage(img, 0, cropY, cw, ch, 0, 0, cw, ch);
+            try {
+              const frame = cx.getImageData(0, 0, cw, ch);
+              const d = frame.data;
+              const threshold = isThorfinnS1 ? 155 : 195;
+              for (let y = 0; y < ch; y++) {
+                for (let x = 0; x < cw; x++) {
+                  const i = (y * cw + x) * 4;
+                  if (x < 6 || x >= cw - 6 || y < 6 || y >= ch - 6) {
+                    d[i + 3] = 0;
+                    continue;
+                  }
+                  const r = d[i],
+                    g = d[i + 1],
+                    b = d[i + 2];
+                  const max = Math.max(r, g, b);
+                  const min = Math.min(r, g, b);
+                  if (min > threshold && max - min < 25) d[i + 3] = 0;
+                }
+              }
+              cx.putImageData(frame, 0, 0);
+              callback(c.toDataURL("image/png"));
+            } catch (e) {
+              callback(src);
+            }
+          };
+          img.onerror = () => {};
+          img.src = src;
+        }
+        stripLightBackground("assets/sharingan-itachi.png", 0.1, false, (u) => {
+          document
+            .querySelectorAll(".js-clean-itachi")
+            .forEach((el) => (el.src = u));
+        });
+        stripLightBackground("assets/sharingan-shisui.png", 0.1, false, (u) => {
+          document
+            .querySelectorAll(".js-clean-shisui")
+            .forEach((el) => (el.src = u));
+        });
+        stripLightBackground("assets/vinland-s1.png", 0.0, true, (u) => {
+          const el = document.getElementById("thorfinnS1Cutout");
+          if (el) el.src = u;
+        });
+
+        /* =====================================================================
+         1. POSTHOG RECRUITER FUNNEL TRACKING
+         ===================================================================== */
+        const params = new URLSearchParams(window.location.search);
+        const cvSource = params.get("utm_source") || "direct";
+        // PostHog only has methods after posthog.init() ran with a real token
+        const phReady = () =>
+          window.posthog && typeof window.posthog.capture === "function";
+        const track = (name, props) => {
+          if (phReady())
+            posthog.capture(
+              name,
+              Object.assign({ cv_source: cvSource }, props || {}),
+            );
+        };
+        if (phReady()) {
+          posthog.register({ cv_source: cvSource });
+          track("cv_multiverse_opened");
+        }
+        document.querySelectorAll("[data-track]").forEach((el) => {
+          el.addEventListener("click", () => {
+            track("recruiter_click", {
+              target: el.getAttribute("data-track"),
+              href: el.getAttribute("href") || "button",
+            });
+          });
+        });
+        document.getElementById("printPdfBtn").addEventListener("click", () => {
+          track("ats_pdf_printed");
+          window.print();
+        });
+
+        /* =====================================================================
+         2. SETUP
+         ===================================================================== */
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const sections = Array.from(
+          document.querySelectorAll(".world-section"),
+        );
+        const cols = sections.map((s) => s.querySelector(".content-column"));
+        const bgs = [0, 1, 2, 3].map((i) => document.getElementById("bg-" + i));
+        const pxs = bgs.map((b) => b.querySelector(".px"));
+        const portals = Array.from(document.querySelectorAll(".mini-portal"));
+        const cue = document.getElementById("scrollCue");
+        const scrollFill = document.getElementById("scrollFill");
+        const hudNum = document.getElementById("hudNum");
+        const hudName = document.getElementById("hudName");
+        const glow = document.getElementById("glow");
+
+        const chapterMeta = [
+          { num: "CH. 01", name: "KONOHA // INTRO", color: "#EF4444" },
+          { num: "CH. 02", name: "VINLAND // BUILDS", color: "#EAB308" },
+          { num: "CH. 03", name: "BRITANNIA // CAREER", color: "#A855F7" },
+          { num: "CH. 04", name: "GRAND LINE // ARSENAL", color: "#38BDF8" },
+        ];
+        let active = 0;
+        let ats = false;
+
+        /* Split the name into letters for the entrance */
+        (function () {
+          const h1 = document.getElementById("nameTitle");
+          if (!h1 || reduce) return;
+          const text = h1.textContent.trim();
+          h1.setAttribute("aria-label", text);
+          h1.textContent = "";
+          let i = 0;
+          text.split(" ").forEach((word, wi, arr) => {
+            const w = document.createElement("span");
+            w.className = "w";
+            w.setAttribute("aria-hidden", "true");
+            word.split("").forEach((c) => {
+              const s = document.createElement("span");
+              s.className = "ch";
+              s.style.setProperty("--i", i++);
+              s.textContent = c;
+              w.appendChild(s);
+            });
+            h1.appendChild(w);
+            if (wi < arr.length - 1)
+              h1.appendChild(document.createTextNode(" "));
+            i++;
+          });
+        })();
+
+        /* Typewriter eyebrow */
+        const typed = new Set();
+        function typeIn(el) {
+          if (typed.has(el)) return;
+          typed.add(el);
+          if (reduce) return;
+          const full = el.textContent.trim().replace(/\s+/g, " ");
+          el.setAttribute("aria-label", full);
+          el.textContent = "";
+          el.classList.add("typing");
+          let n = 0;
+          const iv = setInterval(() => {
+            el.textContent = full.slice(0, ++n);
+            if (n >= full.length) {
+              clearInterval(iv);
+              el.classList.remove("typing");
+            }
+          }, 22);
+        }
+
+        /* =====================================================================
+         3. SCROLL-SCRUBBED WIPES
+         Chapter 2: diagonal katana slash.  3: iris.  4: rising wave.
+         ===================================================================== */
+        const cv = document.getElementById("fxCanvas");
+        const ctx = cv.getContext("2d");
+        let W = 0,
+          H = 0,
+          dpr = 1;
+        const P = [1, 0, 0, 0]; // reveal progress per chapter
+        const state = [null, null, null, null]; // hidden | mid | full
+        const reg = [null, null, null, null];
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          state.fill(null);
+          schedule();
+        }
+
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const easeSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+        function region(k, p, t) {
+          const path = new Path2D();
+          if (k === 1) {
+            const S = H * 0.38,
+              xt = (1 - p) * (W + S),
+              xb = xt - S;
+            path.moveTo(xt, 0);
+            path.lineTo(W + 4, 0);
+            path.lineTo(W + 4, H);
+            path.lineTo(xb, H);
+            path.closePath();
+            return {
+              css: `polygon(${xt}px 0px, ${W + 4}px 0px, ${W + 4}px ${H}px, ${xb}px ${H}px)`,
+              path,
+              xt,
+              xb,
+            };
+          }
+          if (k === 2) {
+            const cx = W * 0.7,
+              cy = H * 0.5,
+              R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 6,
+              r = p * R;
+            path.arc(cx, cy, Math.max(r, 0), 0, Math.PI * 2);
+            return {
+              css: `circle(${r}px at ${cx}px ${cy}px)`,
+              path,
+              cx,
+              cy,
+              r,
+            };
+          }
+          const A = W < 700 ? 16 : 26,
+            lam = Math.max(360, W * 0.5),
+            y0 = H + 1.6 * A - p * (H + 3.2 * A),
+            step = 14,
+            ys = [];
+          for (let x = 0; x <= W + step; x += step) {
+            const y =
+              y0 +
+              A * Math.sin((x / lam) * 6.2832 + t * 2) +
+              A * 0.5 * Math.sin((x / (lam * 0.55)) * 6.2832 - t * 3.2);
+            ys.push([x, y]);
+          }
+          const pts = ys.map((q) => `${q[0]}px ${q[1]}px`);
+          pts.push(`${W + step}px ${H + 10}px`, `0px ${H + 10}px`);
+          path.moveTo(ys[0][0], ys[0][1]);
+          ys.forEach((q) => path.lineTo(q[0], q[1]));
+          path.lineTo(W + step, H + 10);
+          path.lineTo(0, H + 10);
+          path.closePath();
+          return { css: `polygon(${pts.join(",")})`, path, ys, A };
+        }
+
+        function updateProgress(t) {
+          for (let k = 1; k <= 3; k++) {
+            const top = sections[k].getBoundingClientRect().top;
+            P[k] = easeSine(clamp((H * 0.92 - top) / (H * 0.78), 0, 1));
+          }
+          for (let k = 1; k <= 3; k++) {
+            const el = bgs[k];
+            if (reduce) {
+              el.style.clipPath = "none";
+              el.style.opacity = P[k] > 0.5 ? 1 : 0;
+              state[k] = P[k] > 0.5 ? "full" : "hidden";
+              continue;
+            }
+            if (P[k] <= 0.0008) {
+              if (state[k] !== "hidden") {
+                el.style.clipPath = "circle(0px at 50% 50%)";
+                state[k] = "hidden";
+                reg[k] = null;
+              }
+            } else if (P[k] >= 0.9992) {
+              if (state[k] !== "full") {
+                el.style.clipPath = "none";
+                state[k] = "full";
+                reg[k] = null;
+              }
+            } else {
+              reg[k] = region(k, P[k], t);
+              el.style.clipPath = reg[k].css;
+              state[k] = "mid";
+            }
+          }
+          for (let j = 0; j < 3; j++) {
+            bgs[j].style.visibility =
+              !reduce && P[j + 1] >= 0.9992 ? "hidden" : "visible";
+          }
+        }
+
+        /* =====================================================================
+         4. CONTENT MOTION (scroll-linked fade / lift / blur)
+         ===================================================================== */
+        function updateContent() {
+          for (let i = 0; i < 4; i++) {
+            const r = sections[i].getBoundingClientRect();
+            if (
+              !sections[i].classList.contains("in-view") &&
+              r.top < H * 0.78
+            ) {
+              sections[i].classList.add("in-view");
+              const t = sections[i].querySelector("[data-type]");
+              if (t) setTimeout(() => typeIn(t), 250);
+            }
+            if (reduce) continue;
+            const enter =
+              i === 0 ? 1 : clamp((H * 0.82 - r.top) / (H * 0.5), 0, 1);
+            const exit =
+              i === 3 ? 0 : clamp((H * 0.5 - r.bottom) / (H * 0.4), 0, 1);
+            const e = easeSine(enter),
+              x = easeSine(exit);
+            const op = Math.min(e, 1 - x);
+            const el = cols[i];
+            if (op >= 0.999) {
+              if (el.style.opacity !== "") {
+                el.style.opacity = "";
+                el.style.transform = "";
+                el.style.filter = "";
+              }
+            } else {
+              const ty = (1 - e) * 50 - x * 44;
+              const bl = (1 - e + x) * 5;
+              el.style.opacity = op.toFixed(3);
+              el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+              el.style.filter = bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : "";
+            }
+          }
+        }
+
+        /* =====================================================================
+         5. PARTICLES (one set per chapter, drawn only inside that chapter's region)
+         ===================================================================== */
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const mk = (n, f) => Array.from({ length: n }, f);
+        const parts = [
+          mk(34, (_, i) =>
+            i < 14
+              ? {
+                  k: "f",
+                  x: Math.random(),
+                  y: Math.random(),
+                  s: rnd(8, 15),
+                  r: rnd(0, 6.28),
+                  vr: rnd(-0.02, 0.02),
+                  vx: rnd(-0.0005, 0.0001),
+                  vy: rnd(0.0006, 0.0017),
+                  ph: rnd(0, 6.28),
+                }
+              : {
+                  k: "e",
+                  x: Math.random(),
+                  y: Math.random(),
+                  s: rnd(1.2, 3.2),
+                  vy: rnd(0.0006, 0.002),
+                  ph: rnd(0, 6.28),
+                },
+          ),
+          mk(55, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            s: rnd(1.2, 3.4),
+            vy: rnd(0.001, 0.0035),
+            ph: rnd(0, 6.28),
+          })),
+          mk(46, (_, i) => ({
+            k: i % 3 === 0 ? "q" : "d",
+            c: Math.random() < 0.5 ? "0" : "1",
+            x: Math.random(),
+            y: Math.random(),
+            s: rnd(8, 13),
+            vy: rnd(0.0004, 0.0016),
+            ph: rnd(0, 6.28),
+          })),
+          mk(40, (_, i) => ({
+            k: i % 4 === 0 ? "s" : "b",
+            x: Math.random(),
+            y: Math.random(),
+            s: rnd(2, 6),
+            vy: rnd(0.0007, 0.002),
+            ph: rnd(0, 6.28),
+          })),
+        ];
+
+        function feather(x, y, s, r) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(r);
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.quadraticCurveTo(s * 0.5, 0, 0, s);
+          ctx.quadraticCurveTo(-s * 0.5, 0, 0, -s);
+          ctx.fillStyle = "rgba(8,5,8,.92)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(239,68,68,.4)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, -s);
+          ctx.lineTo(0, s);
+          ctx.strokeStyle = "rgba(239,68,68,.35)";
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawWorld(j, t, dt) {
+          const arr = parts[j];
+          for (let n = 0; n < arr.length; n++) {
+            const p = arr[n];
+            if (j === 0) {
+              if (p.k === "f") {
+                p.y += p.vy * dt;
+                p.x += (p.vx + Math.sin(t + p.ph) * 0.0006) * dt;
+                p.r += p.vr * dt;
+                if (p.y > 1.06) {
+                  p.y = -0.06;
+                  p.x = Math.random();
+                }
+                if (p.x < -0.06) p.x = 1.04;
+                feather(p.x * W, p.y * H, p.s, p.r);
+              } else {
+                p.y -= p.vy * 0.55 * dt;
+                p.x += Math.sin(t + p.ph) * 0.0005 * dt;
+                if (p.y < -0.05) {
+                  p.y = 1.05;
+                  p.x = Math.random();
+                }
+                ctx.fillStyle = "rgba(239,68,68,.5)";
+                ctx.beginPath();
+                ctx.arc(p.x * W, p.y * H, p.s, 0, 6.2832);
+                ctx.fill();
+              }
+            } else if (j === 1) {
+              const left = p.x < 0.45;
+              p.y += (left ? p.vy * 0.65 : -p.vy * 0.35) * dt;
+              p.x += Math.sin(t + p.ph) * 0.0004 * dt;
+              if (p.y > 1.05) p.y = -0.05;
+              if (p.y < -0.05) p.y = 1.05;
+              ctx.fillStyle = left
+                ? "rgba(224,242,254,.34)"
+                : "rgba(250,204,21,.45)";
+              ctx.beginPath();
+              ctx.arc(p.x * W, p.y * H, p.s, 0, 6.2832);
+              ctx.fill();
+            } else if (j === 2) {
+              p.y += p.vy * dt;
+              if (p.y > 1.05) {
+                p.y = -0.05;
+                p.x = Math.random();
+              }
+              if (p.k === "d") {
+                ctx.font = `${p.s}px "JetBrains Mono", monospace`;
+                ctx.fillStyle = "rgba(192,132,252,.28)";
+                ctx.fillText(p.c, p.x * W, p.y * H);
+              } else {
+                ctx.fillStyle = "rgba(244,63,94,.42)";
+                ctx.fillRect(p.x * W, p.y * H, p.s * 0.5, p.s * 0.5);
+              }
+            } else {
+              p.y -= p.vy * dt;
+              p.x += Math.sin(t * 1.3 + p.ph) * 0.0006 * dt;
+              if (p.y < -0.05) {
+                p.y = 1.05;
+                p.x = Math.random();
+              }
+              const px = p.x * W,
+                py = p.y * H;
+              if (p.k === "b") {
+                ctx.strokeStyle = "rgba(186,230,253,.5)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(px, py, p.s, 0, 6.2832);
+                ctx.stroke();
+              } else {
+                const tw = 0.5 + 0.5 * Math.sin(t * 3 + p.ph),
+                  q = p.s * 2.2 * tw;
+                ctx.strokeStyle = `rgba(254,240,138,${0.3 + 0.5 * tw})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(px - q, py);
+                ctx.lineTo(px + q, py);
+                ctx.moveTo(px, py - q);
+                ctx.lineTo(px, py + q);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        function drawEdge(k, t) {
+          const r = reg[k];
+          if (!r) return;
+          const env = Math.min(1, Math.sin(Math.PI * P[k]) * 2.4);
+          ctx.save();
+          ctx.globalAlpha = env;
+          ctx.lineJoin = "round";
+          if (k === 1) {
+            ctx.shadowColor = "#ef4444";
+            ctx.shadowBlur = 26;
+            ctx.strokeStyle = "rgba(255,255,255,.95)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(r.xt, 0);
+            ctx.lineTo(r.xb, H);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(239,68,68,.6)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(r.xt + 26, 0);
+            ctx.lineTo(r.xb + 26, H);
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(239,68,68,.25)";
+            ctx.beginPath();
+            ctx.moveTo(r.xt + 52, 0);
+            ctx.lineTo(r.xb + 52, H);
+            ctx.stroke();
+          } else if (k === 2) {
+            ctx.shadowColor = "#a855f7";
+            ctx.shadowBlur = 32;
+            ctx.strokeStyle = "rgba(233,213,255,.95)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(r.cx, r.cy, r.r, 0, 6.2832);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(244,63,94,.85)";
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([2, 10]);
+            ctx.lineDashOffset = -t * 90;
+            ctx.beginPath();
+            ctx.arc(r.cx, r.cy, r.r + 14, 0, 6.2832);
+            ctx.stroke();
+            ctx.strokeStyle = "rgba(192,132,252,.6)";
+            ctx.setLineDash([34, 16]);
+            ctx.lineDashOffset = t * 70;
+            ctx.beginPath();
+            ctx.arc(r.cx, r.cy, r.r + 30, 0, 6.2832);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          } else {
+            ctx.shadowColor = "#38bdf8";
+            ctx.shadowBlur = 22;
+            ctx.strokeStyle = "rgba(224,242,254,.95)";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            r.ys.forEach((q, i) =>
+              i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]),
+            );
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(125,211,252,.45)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            r.ys.forEach((q, i) =>
+              i ? ctx.lineTo(q[0], q[1] + 14) : ctx.moveTo(q[0], q[1] + 14),
+            );
+            ctx.stroke();
+            ctx.fillStyle = "rgba(255,255,255,.85)";
+            for (let i = 0; i < r.ys.length; i += 3) {
+              const q = r.ys[i];
+              ctx.beginPath();
+              ctx.arc(
+                q[0],
+                q[1] - 5 - 2 * Math.sin(t * 4 + i),
+                1.4 + (i % 2),
+                0,
+                6.2832,
+              );
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+        }
+
+        function drawFx(t, dt) {
+          ctx.clearRect(0, 0, W, H);
+          if (reduce) return;
+          for (let j = 0; j < 4; j++) {
+            if (j > 0 && state[j] === "hidden") continue;
+            if (j < 3 && P[j + 1] >= 0.9992) continue;
+            ctx.save();
+            if (j > 0 && state[j] === "mid" && reg[j]) {
+              ctx.clip(reg[j].path);
+              ctx.clearRect(0, 0, W, H);
+            } else if (j > 0) {
+              ctx.clearRect(0, 0, W, H);
+            }
+            drawWorld(j, t, dt);
+            ctx.restore();
+          }
+          for (let k = 1; k <= 3; k++) if (state[k] === "mid") drawEdge(k, t);
+        }
+
+        /* =====================================================================
+         6. POINTER: parallax, glow, tilt
+         ===================================================================== */
+        let mx = 0,
+          my = 0,
+          smx = 0,
+          smy = 0,
+          gx = 0,
+          gy = 0,
+          tgx = 0,
+          tgy = 0;
+        if (fine) {
+          addEventListener(
+            "mousemove",
+            (e) => {
+              mx = (e.clientX / Math.max(W, 1) - 0.5) * 2;
+              my = (e.clientY / Math.max(H, 1) - 0.5) * 2;
+              tgx = e.clientX;
+              tgy = e.clientY;
+              glow.style.opacity = 1;
+            },
+            { passive: true },
+          );
+          if (!reduce) {
+            document.querySelectorAll(".tilt").forEach((el) => {
+              el.addEventListener("pointermove", (e) => {
+                const b = el.getBoundingClientRect();
+                el.style.setProperty(
+                  "--ry",
+                  (((e.clientX - b.left) / b.width - 0.5) * 7).toFixed(2) +
+                    "deg",
+                );
+                el.style.setProperty(
+                  "--rx",
+                  (-((e.clientY - b.top) / b.height - 0.5) * 5).toFixed(2) +
+                    "deg",
+                );
+              });
+              el.addEventListener("pointerleave", () => {
+                el.style.removeProperty("--ry");
+                el.style.removeProperty("--rx");
+              });
+            });
+          }
+        }
+
+        /* =====================================================================
+         7. CHAPTER STATE (HUD, dock, accent), KEYBOARD, FRAME LOOP
+         ===================================================================== */
+        function setActive(n) {
+          if (n === active) return;
+          active = n;
+          const meta = chapterMeta[n];
+          portals.forEach((p, i) => p.classList.toggle("active", i === n));
+          document.documentElement.style.setProperty(
+            "--active-accent",
+            meta.color,
+          );
+          hudNum.textContent = meta.num;
+          hudName.textContent = meta.name;
+          hudName.classList.remove("swap");
+          void hudName.offsetWidth;
+          hudName.classList.add("swap");
+          track("cv_chapter_transition", {
+            chapter_index: n,
+            chapter_name: meta.name,
+          });
+        }
+
+        function goTo(idx) {
+          const i = clamp(idx, 0, sections.length - 1);
+          sections[i].scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        portals.forEach((btn, idx) =>
+          btn.addEventListener("click", () => goTo(idx)),
+        );
+
+        window.addEventListener("keydown", (e) => {
+          if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName))
+            return;
+          if (document.body.classList.contains("drawer-open") || ats) return;
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key >= "1" && e.key <= "4") {
+            goTo(Number(e.key) - 1);
+          } else if (e.key === "ArrowDown") {
+            // let tall chapters scroll naturally until their bottom is on screen
+            if (sections[active].getBoundingClientRect().bottom > H * 1.05)
+              return;
+            e.preventDefault();
+            goTo(active + 1);
+          } else if (e.key === "ArrowUp") {
+            if (sections[active].getBoundingClientRect().top < -H * 0.05)
+              return;
+            e.preventDefault();
+            goTo(active - 1);
+          }
+        });
+
+        let last = performance.now(),
+          start = last,
+          pending = false;
+        function update(now) {
+          const t = (now - start) * 0.001;
+          const dt = Math.min(48, now - last) / 16.67;
+          last = now;
+          if (ats) return;
+          updateProgress(t);
+          updateContent();
+
+          setActive(P[3] > 0.5 ? 3 : P[2] > 0.5 ? 2 : P[1] > 0.5 ? 1 : 0);
+          const h = document.documentElement.scrollHeight - H;
+          scrollFill.style.width =
+            (h > 0 ? clamp(scrollY / h, 0, 1) * 100 : 0).toFixed(2) + "%";
+          cue.classList.toggle("hide", scrollY > H * 0.08);
+
+          smx += (mx - smx) * 0.06;
+          smy += (my - smy) * 0.06;
+          gx += (tgx - gx) * 0.12;
+          gy += (tgy - gy) * 0.12;
+          if (fine) glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+          if (!reduce) {
+            for (let j = 0; j < 4; j++) {
+              if (j > 0 && state[j] === "hidden") continue;
+              const zoom = 1.06 + (1 - P[j]) * 0.1; // camera pull-back as a chapter arrives
+              pxs[j].style.transform =
+                `translate3d(${(-smx * 14).toFixed(1)}px, ${(-smy * 10).toFixed(1)}px, 0) scale(${zoom.toFixed(4)})`;
+            }
+          }
+          drawFx(t, dt);
+        }
+        function frame(now) {
+          update(now);
+          requestAnimationFrame(frame);
+        }
+        function schedule() {
+          if (!reduce || pending) return;
+          pending = true;
+          requestAnimationFrame((n) => {
+            pending = false;
+            update(n);
+          });
+        }
+        addEventListener("resize", resize);
+        addEventListener("scroll", schedule, { passive: true });
+
+        /* =====================================================================
+         8. CASE-STUDY DRAWER
+         ===================================================================== */
+        const projectDossiers = {
+          jarvis: {
+            kicker: "AI AGENT // ANDROID",
+            title: "Jarvis — Guardrail-Enforced Voice & Screen Agent",
+            bullets: [
+              "2-layer permission firewall: dynamic tool pruning before LLM call + runtime switch verification before execution.",
+              "60-second single-use confirmation drafts for high-risk actions so the model cannot silently trigger side effects.",
+              "Prompt-injection defense (tainted turn isolation) blocking unconfirmed tool calls after ingesting external screen text.",
+              "25 req/min rate limiter, 12-step / 150-second execution bounds, and a 40 MB offline Vosk wake-word engine.",
+            ],
+            tradeoff:
+              "Balanced low-latency local wake-word detection against strict cloud LLM safety without draining Pixel battery.",
+            tags: [
+              "Kotlin",
+              "Jetpack Compose",
+              "Gemini API",
+              "Vosk",
+              "AccessibilityService",
+            ],
+            link: "https://github.com/nika431/Jarvis",
+          },
+          foodoracle: {
+            kicker: "BACKEND // ASP.NET CORE",
+            title: "FoodOracle — Food Expiry Tracking API",
+            bullets: [
+              "RESTful ASP.NET Core Web API for managing food inventory and tracking expiration dates with full CRUD operations.",
+              "Implemented JWT-based authentication alongside search, sorting, and pagination integrated into a client-side JavaScript frontend.",
+            ],
+            tradeoff:
+              "Used SQLite with Entity Framework Core for lightweight, zero-config relational storage while keeping query filtering, sorting, and pagination handled cleanly server-side.",
+            tags: [
+              "C#",
+              "ASP.NET Core",
+              "EF Core",
+              "SQLite",
+              "JWT",
+              "JavaScript",
+            ],
+            link: "https://github.com/nika431/FoodOracle",
+          },
+
+          eventhub: {
+            kicker: "BACKEND // RELATIONAL API",
+            title: "EventHub — Event & Participant Management API",
+            bullets: [
+              "Normalized relational schemas for events, registrations, and role-based access control.",
+              "Paginated and filtered REST endpoints designed for clean frontend consumption.",
+            ],
+            tradeoff:
+              "Prioritized normalized schema constraints over denormalized speed so registration state stays consistent without manual cleanup jobs.",
+            tags: ["C#", "ASP.NET Core Web API", "EF Core", "SQL"],
+            link: "https://github.com/nika431/EventHub",
+          },
+          whystuck: {
+            kicker: "HACKATHON // REAL-TIME TELEMETRY",
+            title: "WhyStuck (OverwatchAgent) — PC Diagnostics Agent",
+            bullets: [
+              "Real-time system telemetry agent streaming live CPU, RAM, and process health metrics over SignalR hubs.",
+              "Bilingual (English/Georgian) diagnostic UI built for rapid troubleshooting.",
+            ],
+            tradeoff:
+              "Tuned SignalR push frequency to keep dashboards responsive without causing measurable observer CPU overhead.",
+            tags: ["C#", ".NET 8", "SignalR", "JavaScript"],
+            link: "https://github.com/nika431",
+          },
+        };
+
+        const drawer = document.getElementById("caseDrawer");
+        const backdrop = document.getElementById("drawerBackdrop");
+        const closeBtn = document.getElementById("drawerClose");
+        let opener = null;
+
+        function openDossier(key, from) {
+          const d = projectDossiers[key];
+          if (!d) return;
+          opener = from || null;
+          document.getElementById("drawerKicker").textContent = d.kicker;
+          document.getElementById("drawerTitle").textContent = d.title;
+          document.getElementById("drawerTradeoff").textContent = d.tradeoff;
+          const ul = document.getElementById("drawerBullets");
+          ul.textContent = "";
+          d.bullets.forEach((b) => {
+            const li = document.createElement("li");
+            li.textContent = b;
+            ul.appendChild(li);
+          });
+          const tags = document.getElementById("drawerTags");
+          tags.textContent = "";
+          d.tags.forEach((tg) => {
+            const s = document.createElement("span");
+            s.textContent = tg;
+            tags.appendChild(s);
+          });
+          document.getElementById("drawerLink").href = d.link;
+          drawer.classList.add("open");
+          drawer.setAttribute("aria-hidden", "false");
+          backdrop.classList.add("open");
+          document.body.classList.add("drawer-open");
+          closeBtn.focus({ preventScroll: true });
+          track("dossier_opened", { project: key });
+        }
+        function closeDossier() {
+          if (!drawer.classList.contains("open")) return;
+          drawer.classList.remove("open");
+          drawer.setAttribute("aria-hidden", "true");
+          backdrop.classList.remove("open");
+          document.body.classList.remove("drawer-open");
+          if (opener) opener.focus({ preventScroll: true });
+        }
+        closeBtn.addEventListener("click", closeDossier);
+        backdrop.addEventListener("click", closeDossier);
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeDossier();
+        });
+        document.querySelectorAll("[data-dossier]").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.target.closest("a")) return; // repo links keep working
+            openDossier(
+              card.getAttribute("data-dossier"),
+              card.querySelector(".case-cta"),
+            );
+          });
+        });
+
+        /* =====================================================================
+         9. ATS / RECRUITER MODE
+         ===================================================================== */
+        const modeBtn = document.getElementById("modeToggleBtn");
+        const store = (k, v) => {
+          try {
+            localStorage.setItem(k, v);
+          } catch (e) {}
+        };
+        const load = (k) => {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {
+            return null;
+          }
+        };
+
+        function applyMode(isAts) {
+          ats = isAts;
+          document.body.classList.toggle("ats-mode", isAts);
+          document.documentElement.style.scrollSnapType = isAts ? "none" : "";
+          modeBtn.textContent = isAts ? "ANIME" : "ATS";
+          if (isAts) {
+            sections.forEach((s) => s.classList.add("in-view"));
+          } else {
+            resize();
+          }
+        }
+        modeBtn.addEventListener("click", () => {
+          const next = !document.body.classList.contains("ats-mode");
+          store("cv_mode", next ? "ats" : "anime");
+          applyMode(next);
+        });
+
+        resize();
+        if (load("cv_mode") === "ats") applyMode(true);
+        if (reduce) schedule();
+        else requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
